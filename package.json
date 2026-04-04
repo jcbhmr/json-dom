@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "📄 Parse JSON into a DOM CST",
   "keywords": [
-    "json",
-    "dom"
+    "dom",
+    "json"
   ],
   "homepage": "https://www.jsdocs.io/package/@jcbhmr/json-dom",
   "bugs": {
@@ -19,7 +19,8 @@
   "type": "module",
   "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
   },
   "publishConfig": {
     "access": "public"
@@ -33,16 +34,19 @@
     "prepublishOnly": "vp run build",
     "prepare": "vp config"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@fcrozatier/monarch": "jsr:^3.2.1",
+    "happy-dom": "^20.8.9",
+    "linkedom": "^0.18.12"
+  },
   "devDependencies": {
     "@types/node": "^22",
-    "@typescript/native-preview": "7.0.0-dev.20260328.1",
-    "bumpp": "^11.0.1",
+    "@typescript/native-preview": "^7.0.0-dev.20260403.1",
     "mitata": "^1.0.34",
     "publint": "^0.3.18",
     "type-fest": "^5.5.0",
     "typescript": "^6.0.2",
-    "vite-plus": "^0.1.14"
+    "vite-plus": "^0.1.15"
   },
   "devEngines": {
     "packageManager": {
@@ -51,7 +55,7 @@
     },
     "runtime": {
       "name": "node",
-      "version": "^25.8.2"
+      "version": "^24.14.1"
     }
   },
   "engines": {
@@ -59,9 +63,5 @@
     "deno": "~2.5 || >=2.7",
     "node": "22 || 24 || >=25"
   },
-  "packageManager": "pnpm@10.33.0",
-  "workspaces": [
-    "packages/@*/*",
-    "packages/[!@]*"
-  ]
+  "packageManager": "pnpm@10.33.0"
 }
