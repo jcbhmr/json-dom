@@ -1,0 +1,46 @@
+{
+    // https://www.typescriptlang.org/tsconfig/#compilerOptions
+  "compilerOptions": {
+    // Enable stricter type checking
+    // "strict": true, // Now true by default in v6
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+
+    // Ignore errors in third-party types.
+    "skipLibCheck": true,
+
+    // Emit JS -> TS source maps. This requires the .ts source files to be present with the .js files.
+    "sourceMap": true,
+
+    // Required by 'dts.sourcemap' in 'vite.config.ts'
+    // https://tsdown.dev/options/dts#enable-in-tsconfig-json
+    "declarationMap": true,
+
+    // Improve .d.ts generation performance.
+    // https://tsdown.dev/options/dts#with-isolateddeclarations
+    "isolatedDeclarations": true,
+    "declaration": true, // Required by 'isolatedDeclarations: true'
+
+    // We're using tsdown (Vite-based).
+    "isolatedModules": true,
+    "target": "esnext", // Let Vite handle any downleveling.
+    "module": "preserve",
+    "moduleDetection": "force",
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "resolveJsonModule": true,
+    "rewriteRelativeImportExtensions": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true, // Minimal code generation.
+
+    // Node.js v22 (LTS) is ES2024. Browsers widely support ES2024.
+    // Note that this doesn't do any downleveling; this is just the types.
+    // https://node.green/#ES2024
+    // https://caniuse.com/?search=ECMAScript+2024
+    "lib": ["ESNext"],
+
+    // Add Node.js & Vitest global types.
+    "types": ["node", "vite-plus/test/importMeta"],
+  }
+}
